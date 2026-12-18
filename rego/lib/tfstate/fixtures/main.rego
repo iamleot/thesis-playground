@@ -1,12 +1,12 @@
 # METADATA
 # title: Test fixtures of Terraform state
 # description: |
-#  Package that provides text fixtures to test lib.tfstate functionality.
+#   Package that provides text fixtures to test lib.tfstate functionality.
 # related_resources:
-#  - description: JSON Output Format
-#    ref: https://developer.hashicorp.com/terraform/internals/json-format
-#  - description: JSON Output Format
-#    ref: https://opentofu.org/docs/internals/json-format/
+#   - description: JSON Output Format
+#     ref: https://developer.hashicorp.com/terraform/internals/json-format
+#   - description: JSON Output Format
+#     ref: https://opentofu.org/docs/internals/json-format/
 # entrypoint: true
 package lib.tfstate.fixtures
 
@@ -14,9 +14,9 @@ import rego.v1
 
 # METADATA
 # description: |
-#  Base tfstate without any values and checks.
+#   Base tfstate without any values and checks.
 #
-#  Intended to be used as a base for all other tfstate-s.
+#   Intended to be used as a base for all other tfstate-s.
 tfstate_base := {
 	"format_version": "1.0",
 	"terraform_version": "1.8.6",
@@ -26,7 +26,7 @@ tfstate_base := {
 
 # METADATA
 # description: |
-#  `root_module` with 2 resources.
+#   `root_module` with 2 resources.
 root_module := {"resources": [
 	{
 		"address": "fake_foo_resource.this",
@@ -52,7 +52,7 @@ root_module := {"resources": [
 
 # METADATA
 # description: |
-#  `child_module` with 3 resources, 2 managed and 1 data.
+#   `child_module` with 3 resources, 2 managed and 1 data.
 child_module := {"resources": [
 	{
 		"address": "module.child.fake_foo_resource.this",
@@ -88,7 +88,7 @@ child_module := {"resources": [
 
 # METADATA
 # description: |
-#  tfstate with some resources, all in a root module.
+#   tfstate with some resources, all in a root module.
 tfstate_root := object.union(
 	tfstate_base,
 	{"values": {"root_module": root_module}},
@@ -96,7 +96,7 @@ tfstate_root := object.union(
 
 # METADATA
 # description: |
-#  tfstate with some resources, a root module and a child module.
+#   tfstate with some resources, a root module and a child module.
 tfstate_root_child := object.union(
 	tfstate_base,
 	{"values": {"root_module": object.union(
